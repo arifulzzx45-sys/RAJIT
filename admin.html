@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portfolio Admin Dashboard</title>
+
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: { sans: ['Inter', 'sans-serif'] },
+                    colors: {
+                        bgDark: '#0A0A0A',
+                        bgCard: '#171717',
+                        primary: '#3B82F6',
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+
+<body class="bg-bgDark text-gray-200 font-sans min-h-screen relative overflow-hidden" id="adminBody">
+
+    <!-- Login Overlay -->
+    <div id="loginOverlay"
+        class="absolute inset-0 z-50 bg-bgDark flex items-center justify-center p-6 backdrop-blur-xl">
+        <div
+            class="bg-bgCard p-8 rounded-3xl border border-gray-800 shadow-2xl w-full max-w-sm text-center transform transition-all">
+            <div
+                class="w-16 h-16 bg-primary/20 text-primary rounded-2xl flex items-center justify-center mx-auto mb-6 text-2xl">
+                <svg xmlns="http://www.w3.org/2000/svg" class="w-8 h-8" fill="none" viewBox="0 0 24 24"
+                    stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                        d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />
+                </svg>
+            </div>
+            <h2 class="text-2xl font-bold text-white mb-2">Admin Access</h2>
+            <p class="text-gray-400 text-sm mb-6">Please enter the password to continue.</p>
+
+            <form id="loginForm" class="space-y-4">
+                <div>
+                    <input type="password" id="adminPassword" placeholder="Enter password" required
+                        class="w-full bg-[#0A0A0A] border border-gray-700 rounded-xl px-4 py-3 text-white focus:outline-none focus:border-primary transition-colors text-center text-lg tracking-widest placeholder:tracking-normal">
+                </div>
+                <p id="loginError" class="text-red-500 text-sm hidden font-medium">Incorrect password.</p>
+                <button type="submit"
+                    class="w-full bg-primary hover:bg-blue-600 text-white font-semibold py-3 px-4 rounded-xl transition-colors shadow-lg shadow-primary/30">
+                    Login securely
+                </button>
+            </form>
+            <a href="index.html"
+                class="inline-block mt-6 text-sm text-gray-500 hover:text-white transition-colors">Return to website</a>
+        </div>
+    </div>
+
+    <!-- Main Dashboard Container -->
+    <div id="dashboardContent" class="max-w-4xl mx-auto p-6 md:p-10 hidden">
+
+        <header
+            class="mb-10 text-center md:text-left flex flex-col md:flex-row justify-between items-center border-b border-gray-800 pb-6">
+            <div>
+                <h1 class="text-3xl font-bold text-white">Admin Dashboard</h1>
+                <p class="text-gray-400 mt-2">Customize your portfolio content locally.</p>
+            </div>
+            <a href="index.html" class="mt-4 md:mt-0 text-primary hover:text-white transition underline">View Live
+                Site</a>
+        </header>
+
+        <form id="adminForm" class="space-y-8">
+
+            <!-- General Settings -->
+            <div class="bg-bgCard p-6 rounded-2xl border border-gray-800">
+                <h2 class="text-xl font-semibold text-white mb-4">General Settings</h2>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div>
+                        <label class="block text-sm font-medium text-gray-400 mb-2">Theme Primary Color</label>
+                        <div class="flex items-center gap-3">
+                            <input type="color" id="primaryColor" value="#3B82F6"
+                                class="w-12 h-12 rounded cursor-pointer bg-transparent border-0">
+                            <input type="text" id="primaryColorHex" value="#3B82F6"
+                                class="w-full bg-black/50 border border-gray-700 rounded-lg px-4 py-2 text-white focus:outline-none focus:border-primary">
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Hero Section -->
+            <div class="bg-bgCard p-6 rounded-2xl border border-gray-800">
+                <h2 class="text-xl font-semibold text-white mb-4">Hero Section</h2>
+
+                <div class="space-y-4">
+                    <div>
+                        <label class="block text-sm font-medium text-gray-400 mb-2">Hero Name (e.g. KAZI RAJIT)</label>
+                        <input type="text" id="heroName"
+                            class="w-full bg-black/50 border border-gray-700 rounded-lg px-4 py-2 text-white focus:outline-none focus:border-primary"
+                            placeholder="KAZI RAJIT">
+                    </div>
+
+                    <div>
+                        <label class="block text-sm font-medium text-gray-400 mb-2">Hero Main Heading (e.g. HAY! I'M
+                            RAJIT)</label>
+                        <input type="text" id="heroHeading"
+                            class="w-full bg-black/50 border border-gray-700 rounded-lg px-4 py-2 text-white focus:outline-none focus:border-primary"
+                            placeholder="HAY! I'M RAJIT">
+                    </div>
+
+                    <div>
+                        <label class="block text-sm font-medium text-gray-400 mb-2">Animated Roles (Comma
+                            separated)</label>
+                        <input type="text" id="heroRoles"
+                            class="w-full bg-black/50 border border-gray-700 rounded-lg px-4 py-2 text-white focus:outline-none focus:border-primary"
+                            placeholder="DESIGNER, DEVELOPER, FREELANCER">
+                        <p class="text-xs text-gray-500 mt-1">E.g: DESIGNER, DEVELOPER, UI/UX EXPERT</p>
+                    </div>
+
+                    <div>
+                        <label class="block text-sm font-medium text-gray-400 mb-2">Hero Short Description</label>
+                        <textarea id="heroDesc" rows="3"
+                            class="w-full bg-black/50 border border-gray-700 rounded-lg px-4 py-2 text-white focus:outline-none focus:border-primary"></textarea>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Profile Image & Frame -->
+            <div class="bg-bgCard p-6 rounded-2xl border border-gray-800">
+                <h2 class="text-xl font-semibold text-white mb-4">Profile Image & Frame Style</h2>
+
+                <div class="space-y-6">
+                    <div>
+                        <label class="block text-sm font-medium text-gray-400 mb-2">Profile Image URL</label>
+                        <input type="text" id="heroImageUrl"
+                            class="w-full bg-black/50 border border-gray-700 rounded-lg px-4 py-2 text-white focus:outline-none focus:border-primary"
+                            placeholder="https://images.unsplash.com/...">
+
+                        <div class="mt-3 flex items-center gap-4">
+                            <span class="text-sm text-gray-500">OR</span>
+                            <input type="file" id="heroImageFile" accept="image/*"
+                                class="text-sm text-gray-400 file:mr-4 file:py-2 file:px-4 file:rounded-full file:border-0 file:text-sm file:font-semibold file:bg-primary/20 file:text-primary hover:file:bg-primary/30 transition">
+                        </div>
+                    </div>
+
+                    <div>
+                        <label class="block text-sm font-medium text-gray-400 mb-3">Image Frame Style Template</label>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+
+                            <!-- Style 1 -->
+                            <label class="relative cursor-pointer">
+                                <input type="radio" name="frameStyle" value="glassmorphism" class="peer sr-only"
+                                    checked>
+                                <div
+                                    class="p-4 border border-gray-700 rounded-xl peer-checked:border-primary peer-checked:bg-primary/10 hover:bg-white/5 transition">
+                                    <div
+                                        class="w-full h-24 mb-2 bg-white/5 backdrop-blur-md rounded-2xl border border-white/10 flex items-center justify-center">
+                                        <span
+                                            class="text-xs text-center text-gray-400">Glassmorphism<br>(Current)</span>
+                                    </div>
+                                </div>
+                            </label>
+
+                            <!-- Style 2 -->
+                            <label class="relative cursor-pointer">
+                                <input type="radio" name="frameStyle" value="solid" class="peer sr-only">
+                                <div
+                                    class="p-4 border border-gray-700 rounded-xl peer-checked:border-primary peer-checked:bg-primary/10 hover:bg-white/5 transition">
+                                    <div
+                                        class="w-full h-24 mb-2 bg-[#1A1A1A] rounded-2xl border-4 border-gray-600 flex items-center justify-center">
+                                        <span class="text-xs text-center text-gray-400">Solid Dark</span>
+                                    </div>
+                                </div>
+                            </label>
+
+                            <!-- Style 3 -->
+                            <label class="relative cursor-pointer">
+                                <input type="radio" name="frameStyle" value="neon" class="peer sr-only">
+                                <div
+                                    class="p-4 border border-gray-700 rounded-xl peer-checked:border-primary peer-checked:bg-primary/10 hover:bg-white/5 transition">
+                                    <div
+                                        class="w-full h-24 mb-2 bg-transparent overflow-hidden rounded-2xl border border-primary shadow-[0_0_20px_rgba(59,130,246,0.6)] flex items-center justify-center">
+                                        <span class="text-xs text-center text-primary">Neon Glow</span>
+                                    </div>
+                                </div>
+                            </label>
+
+                            <!-- Style 4 -->
+                            <label class="relative cursor-pointer">
+                                <input type="radio" name="frameStyle" value="invisible" class="peer sr-only">
+                                <div
+                                    class="p-4 border border-gray-700 rounded-xl peer-checked:border-primary peer-checked:bg-primary/10 hover:bg-white/5 transition">
+                                    <div
+                                        class="w-full h-24 mb-2 bg-transparent rounded-2xl border-2 border-dashed border-gray-600 flex items-center justify-center">
+                                        <span class="text-xs text-center text-gray-400">Invisible<br>(No Frame)</span>
+                                    </div>
+                                </div>
+                            </label>
+
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- About Section -->
+            <div class="bg-bgCard p-6 rounded-2xl border border-gray-800">
+                <h2 class="text-xl font-semibold text-white mb-4">About Me Section</h2>
+
+                <div class="space-y-4">
+                    <div>
+                        <label class="block text-sm font-medium text-gray-400 mb-2">About Section Heading</label>
+                        <input type="text" id="aboutHeading"
+                            class="w-full bg-black/50 border border-gray-700 rounded-lg px-4 py-2 text-white focus:outline-none focus:border-primary">
+                    </div>
+
+                    <div>
+                        <label class="block text-sm font-medium text-gray-400 mb-2">About Section Description</label>
+                        <textarea id="aboutDesc" rows="4"
+                            class="w-full bg-black/50 border border-gray-700 rounded-lg px-4 py-2 text-white focus:outline-none focus:border-primary"></textarea>
+                    </div>
+
+                    <div>
+                        <label class="block text-sm font-medium text-gray-400 mb-2">About Section Image</label>
+                        <input type="text" id="aboutImageUrl"
+                            class="w-full bg-black/50 border border-gray-700 rounded-lg px-4 py-2 text-white focus:outline-none focus:border-primary"
+                            placeholder="Image URL (e.g. https://...)">
+                        <div class="mt-3 flex items-center gap-4">
+                            <span class="text-sm text-gray-500">OR</span>
+                            <input type="file" id="aboutImageFile" accept="image/*"
+                                class="text-sm text-gray-400 file:mr-4 file:py-2 file:px-4 file:rounded-full file:border-0 file:text-sm file:font-semibold file:bg-primary/20 file:text-primary hover:file:bg-primary/30 transition">
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Projects Management Section -->
+            <div class="bg-bgCard p-6 rounded-2xl border border-gray-800">
+                <div class="flex justify-between items-center mb-4">
+                    <h2 class="text-xl font-semibold text-white">Recent Projects</h2>
+                    <button type="button" id="addProjectBtn" title="Add a new project"
+                        class="bg-primary/10 text-primary px-3 py-1.5 rounded hover:bg-primary hover:text-white transition text-sm font-medium">+
+                        Add Project</button>
+                </div>
+
+                <p class="text-gray-400 text-sm mb-4">Add or remove projects to display in the website's carousel.</p>
+
+                <div id="projectsContainer" class="space-y-4">
+                    <!-- Project inputs will be injected here via admin.js -->
+                </div>
+            </div>
+
+            <!-- Messages Section -->
+            <div class="bg-bgCard p-6 rounded-2xl border border-gray-800">
+                <div class="flex justify-between items-center mb-4">
+                    <h2 class="text-xl font-semibold text-white">Contact Messages</h2>
+                    <span id="messageCount"
+                        class="bg-primary/20 text-primary text-xs font-bold px-3 py-1 rounded-full">0 total</span>
+                </div>
+                <p class="text-gray-400 text-sm mb-4">View messages submitted through the contact form.</p>
+                <div id="messagesContainer"
+                    class="space-y-4 max-h-96 overflow-y-auto pr-2 rounded-lg scrollbar-thin scrollbar-thumb-gray-600 scrollbar-track-bgDark">
+                    <!-- Messages will be injected here via admin.js -->
+                </div>
+            </div>
+
+            <!-- Save Action -->
+            <div class="flex items-center gap-4 pt-4 border-t border-gray-800">
+                <button type="submit"
+                    class="bg-primary hover:bg-blue-600 text-white font-semibold py-3 px-8 rounded-xl transition">
+                    Save Changes
+                </button>
+                <button type="button" id="resetBtn"
+                    class="bg-gray-800 hover:bg-gray-700 text-white font-semibold py-3 px-8 rounded-xl transition">
+                    Reset to Default
+                </button>
+                <span id="saveStatus" class="text-green-400 text-sm hidden">Settings saved successfully!</span>
+            </div>
+
+        </form>
+    </div>
+
+    <script src="admin.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,718 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RAJIT Portfolio</title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Outfit:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet">
+
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="style.css">
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Tailwind Config -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        heading: ['Outfit', 'sans-serif'],
+                    },
+                    colors: {
+                        primary: '#3B82F6',     // Premium Blue
+                        primaryHover: '#2563EB', // Deep Blue for hover
+                        bgDark: '#0A0A0A',      // Deep black background
+                        bgCard: '#171717',      // Dark gray for cards
+                        bgDarker: '#000000',    // Pure black for sections
+                        textMain: '#F8F9FA',    // Clean off-white
+                        textMuted: '#A1A1AA',   // Premium muted grey
+                    },
+                    backgroundImage: {
+                        'gradient-radial': 'radial-gradient(var(--tw-gradient-stops))',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <!-- FontAwesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <!-- AOS Animation -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+
+    <!-- Swiper CSS -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" />
+</head>
+
+<body class="bg-bgDark text-textMain font-sans antialiased overflow-x-hidden selection:bg-primary selection:text-white">
+
+    <!-- Navbar -->
+    <nav class="fixed top-0 w-full z-50 transition-all duration-300 backdrop-blur-md bg-bgDark/80 border-b border-white/5"
+        id="navbar" data-aos="fade-down" data-aos-duration="800">
+        <div class="max-w-7xl mx-auto px-6 py-4 flex justify-between items-center">
+            <!-- Logo -->
+            <a href="#" class="flex items-center gap-2 group">
+                <div
+                    class="bg-primary text-white p-1.5 rounded-md font-bold text-lg leading-none group-hover:bg-primaryHover transition-all transform group-hover:rotate-12 group-hover:scale-110">
+                    R</div>
+                <span id="navLogoName"
+                    class="font-heading font-bold text-xl tracking-wide uppercase transition-colors group-hover:text-primary">RAJIT</span>
+            </a>
+
+            <!-- Desktop Menu -->
+            <div class="hidden md:flex items-center space-x-8 text-sm font-bold tracking-wide">
+                <a href="#home" class="relative text-white hover:text-primary transition-colors py-1 group">
+                    <span>HOME</span>
+                    <span
+                        class="absolute left-0 bottom-0 w-full h-[2px] bg-primary transform scale-x-0 group-hover:scale-x-100 transition-transform origin-left duration-300"></span>
+                </a>
+                <a href="#about" class="relative text-textMuted hover:text-white transition-colors py-1 group">
+                    <span>ABOUT ME</span>
+                    <span
+                        class="absolute left-0 bottom-0 w-full h-[2px] bg-primary transform scale-x-0 group-hover:scale-x-100 transition-transform origin-left duration-300"></span>
+                </a>
+                <a href="#projects" class="relative text-textMuted hover:text-white transition-colors py-1 group">
+                    <span>PROJECTS</span>
+                    <span
+                        class="absolute left-0 bottom-0 w-full h-[2px] bg-primary transform scale-x-0 group-hover:scale-x-100 transition-transform origin-left duration-300"></span>
+                </a>
+                <a href="#services" class="relative text-textMuted hover:text-white transition-colors py-1 group">
+                    <span>SERVICES</span>
+                    <span
+                        class="absolute left-0 bottom-0 w-full h-[2px] bg-primary transform scale-x-0 group-hover:scale-x-100 transition-transform origin-left duration-300"></span>
+                </a>
+                <a href="#contact" class="relative text-textMuted hover:text-white transition-colors py-1 group">
+                    <span>CONTACT</span>
+                    <span
+                        class="absolute left-0 bottom-0 w-full h-[2px] bg-primary transform scale-x-0 group-hover:scale-x-100 transition-transform origin-left duration-300"></span>
+                </a>
+            </div>
+
+            <!-- CTA -->
+            <a href="#contact"
+                class="hidden md:inline-block bg-primary hover:bg-primaryHover text-white px-6 py-2.5 rounded-full text-sm font-bold tracking-wide transition-all transform hover:-translate-y-1 hover:animate-shake shadow-[0_4px_15px_rgba(59,130,246,0.3)] hover:shadow-[0_8px_25px_rgba(59,130,246,0.5)]">
+                LET'S TALK
+            </a>
+
+            <!-- Mobile Menu Btn -->
+            <button id="mobileMenuBtn"
+                class="md:hidden text-textMain text-2xl focus:outline-none hover:text-primary transition-colors z-50">
+                <i class="fa-solid fa-bars"></i>
+            </button>
+        </div>
+
+        <!-- Mobile Menu Overlay -->
+        <div id="mobileMenu"
+            class="fixed right-0 top-[72px] bottom-0 w-1/2 min-w-[200px] bg-bgCard/95 backdrop-blur-xl z-40 flex flex-col items-stretch justify-start pt-8 px-4 space-y-4 transform translate-x-full opacity-0 pointer-events-none transition-all duration-500 ease-in-out md:hidden border-l border-white/10 shadow-2xl">
+            <a href="#home"
+                class="mobile-link text-center py-3 rounded-xl bg-white/5 border border-white/10 text-white font-bold hover:bg-primary hover:text-white hover:border-primary transition-all">HOME</a>
+            <a href="#about"
+                class="mobile-link text-center py-3 rounded-xl bg-white/5 border border-white/10 text-textMuted font-bold hover:bg-primary hover:text-white hover:border-primary transition-all">ABOUT
+                ME</a>
+            <a href="#projects"
+                class="mobile-link text-center py-3 rounded-xl bg-white/5 border border-white/10 text-textMuted font-bold hover:bg-primary hover:text-white hover:border-primary transition-all">PROJECTS</a>
+            <a href="#services"
+                class="mobile-link text-center py-3 rounded-xl bg-white/5 border border-white/10 text-textMuted font-bold hover:bg-primary hover:text-white hover:border-primary transition-all">SERVICES</a>
+            <a href="#contact"
+                class="mobile-link text-center py-3 rounded-xl bg-white/5 border border-white/10 text-textMuted font-bold hover:bg-primary hover:text-white hover:border-primary transition-all">CONTACT</a>
+            <a href="#contact"
+                class="mobile-link text-center bg-primary hover:bg-primaryHover text-white py-3.5 rounded-xl text-sm font-bold tracking-wide transition-all shadow-[0_4px_15px_rgba(59,130,246,0.3)] mt-6">
+                LET'S TALK
+            </a>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="relative min-h-screen flex items-center pt-20 overflow-hidden" data-aos="fade-in">
+        <!-- Background decorative glows -->
+        <div
+            class="absolute top-1/4 left-0 w-96 h-96 bg-primary/10 rounded-full blur-[120px] -z-10 pointer-events-none">
+        </div>
+        <div
+            class="absolute bottom-0 right-1/4 w-[30rem] h-[30rem] bg-indigo-500/10 rounded-full blur-[150px] -z-10 pointer-events-none">
+        </div>
+
+        <div class="max-w-7xl mx-auto px-6 grid grid-cols-1 lg:grid-cols-2 gap-12 items-center w-full">
+
+            <!-- Left Content -->
+            <div class="space-y-6" data-aos="fade-right" data-aos-duration="1000">
+                <h3 class="text-primary font-bold tracking-widest text-sm uppercase">kazi RAJIT</h3>
+
+                <h1
+                    class="font-heading font-extrabold text-4xl sm:text-5xl md:text-6xl lg:text-7xl leading-tight inline-block w-full">
+                    <div id="heroMainHeading" class="mb-2">HAY! I'M RAJIT</div>
+                    <div
+                        class="text-transparent bg-clip-text bg-gradient-to-r from-primary to-cyan-300 inline-flex items-center whitespace-nowrap">
+                        I'M
+                        A
+                        &nbsp;<span id="typed-text"></span><span
+                            class="inline-block w-1.5 h-[1em] bg-primary animate-pulse ml-1"></span></div>
+                </h1>
+
+                <p id="heroBioText" class="text-textMuted text-lg max-w-lg leading-relaxed">
+                    I’m a business owner skilled in web development, graphic design, and digital marketing, focused on
+                    growing businesses online.
+                </p>
+
+                <div class="flex items-center gap-6 pt-4">
+                    <a href="#contact"
+                        class="bg-primary hover:bg-primaryHover text-white px-8 py-3.5 rounded-full font-medium transition-all transform hover:-translate-y-1 hover:scale-105 hover:shadow-[0_10px_25px_-5px_rgba(59,130,246,0.5)] shadow-[0_10px_20px_-10px_rgba(59,130,246,0.3)] flex items-center gap-2 group">
+                        GET IN TOUCH <i
+                            class="fa-solid fa-arrow-right text-sm transform transition group-hover:translate-x-1"></i>
+                    </a>
+
+                    <div class="flex items-center gap-3">
+                        <a href="https://www.facebook.com/share/16wjWi17MR/" target="_blank" rel="noopener noreferrer"
+                            class="w-10 h-10 rounded-full bg-blue-600/20 text-blue-500 flex items-center justify-center hover:bg-blue-600 hover:text-white transition-all transform hover:scale-110">
+                            <i class="fa-brands fa-facebook-f"></i>
+                        </a>
+                        <a href="https://t.me/kazirajit" target="_blank" rel="noopener noreferrer"
+                            class="w-10 h-10 rounded-full bg-sky-600/20 text-sky-500 flex items-center justify-center hover:bg-sky-600 hover:text-white transition-all transform hover:scale-110">
+                            <i class="fa-brands fa-telegram"></i>
+                        </a>
+                        <a href="https://www.instagram.com/kazirajit01?igsh=ZXdkc2w1ajN5NTFt" target="_blank"
+                            rel="noopener noreferrer"
+                            class="w-10 h-10 rounded-full bg-pink-600/20 text-pink-500 flex items-center justify-center hover:bg-pink-600 hover:text-white transition-all transform hover:scale-110">
+                            <i class="fa-brands fa-instagram"></i>
+                        </a>
+                        <a href="https://wa.me/8801969441131" target="_blank" rel="noopener noreferrer"
+                            class="w-10 h-10 rounded-full bg-green-600/20 text-green-500 flex items-center justify-center hover:bg-green-600 hover:text-white transition-all transform hover:scale-110">
+                            <i class="fa-brands fa-whatsapp"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Right Image -->
+            <div class="relative flex justify-center lg:justify-end" data-aos="fade-left" data-aos-duration="1000">
+                <!-- Abstract Background Elements behind image -->
+                <div
+                    class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[120%] h-[120%] border border-white/5 rounded-full -z-10 animate-spin-slow">
+                </div>
+                <div
+                    class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-full h-full border border-white/10 rounded-full -z-10 border-dashed animate-spin-slow-reverse">
+                </div>
+                <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 flex flex-col gap-4 -z-10">
+                    <div class="w-80 h-[1px] bg-white/10"></div>
+                    <div class="w-80 h-[1px] bg-white/10"></div>
+                    <div class="w-80 h-[1px] bg-white/10"></div>
+                    <div class="w-80 h-[1px] bg-white/10"></div>
+                    <div class="w-80 h-[1px] bg-white/10"></div>
+                    <div class="w-80 h-[1px] bg-white/10"></div>
+                    <div class="w-80 h-[1px] bg-white/10"></div>
+                    <div class="w-80 h-[1px] bg-white/10"></div>
+                </div>
+
+                <!-- Orbiting Light Orbs -->
+                <div
+                    class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[120%] max-w-[500px] aspect-square rounded-full -z-10 animate-spin-slow pointer-events-none">
+                    <div
+                        class="absolute top-4 right-10 w-16 h-16 rounded-full bg-gradient-to-br from-blue-400 to-cyan-300 shadow-[0_0_40px_rgba(59,130,246,0.8)] border border-white/60">
+                    </div>
+                </div>
+                <div
+                    class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[100%] max-w-[400px] aspect-square rounded-full -z-10 animate-spin-slow-reverse pointer-events-none">
+                    <div
+                        class="absolute bottom-6 left-6 w-12 h-12 rounded-full bg-gradient-to-br from-cyan-200 to-white shadow-[0_0_30px_rgba(103,232,249,0.9)] border border-white/80">
+                    </div>
+                </div>
+
+                <!-- Main Image Container with Transparent/Glass frame -->
+                <div id="heroImageFrame"
+                    class="relative z-10 w-full max-w-sm aspect-[4/5] bg-white/5 backdrop-blur-md rounded-[2.5rem] border border-white/10 overflow-hidden flex items-center justify-center shadow-[0_8px_32px_0_rgba(0,0,0,0.3)] group">
+                    <!-- Glass reflection -->
+                    <div
+                        class="absolute inset-0 bg-gradient-to-br from-white/10 to-transparent pointer-events-none z-20">
+                    </div>
+
+                    <img id="heroImageEl" src="assest/hero.png" alt="Rajit P"
+                        class="relative z-10 w-full h-full object-cover transform transition-transform duration-700 group-hover:scale-105"
+                        style="filter: contrast(1.1) brightness(0.95);">
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- Scrolling Marquee Transition -->
+    <div
+        class="relative w-full bg-primary/5 border-y border-white/5 py-5 overflow-hidden -rotate-2 my-12 z-10 shadow-[0_0_50px_rgba(59,130,246,0.05)]">
+        <!-- Glow effect in the center of the marquee -->
+        <div class="absolute inset-0 bg-gradient-to-r from-bgDark via-transparent to-bgDark z-10 pointer-events-none">
+        </div>
+        <div class="flex whitespace-nowrap animate-marquee items-center">
+            <!-- First Set -->
+            <div class="flex items-center px-4">
+                <span
+                    class="text-white/80 font-heading font-black text-3xl md:text-4xl uppercase tracking-widest text-transparent stroke-text"
+                    style="-webkit-text-stroke: 1px rgba(255,255,255,0.2);"> kazi RAJIT</span>
+                <i class="fa-solid fa-asterisk text-primary text-xl mx-8 md:mx-16 opacity-50"></i>
+                <span class="text-white font-heading font-black text-3xl md:text-4xl uppercase tracking-widest">Web
+                    Development</span>
+                <i class="fa-solid fa-asterisk text-primary text-xl mx-8 md:mx-16 opacity-50"></i>
+                <span
+                    class="text-white/80 font-heading font-black text-3xl md:text-4xl uppercase tracking-widest text-transparent stroke-text"
+                    style="-webkit-text-stroke: 1px rgba(255,255,255,0.2);">Business Strategy</span>
+                <i class="fa-solid fa-asterisk text-primary text-xl mx-8 md:mx-16 opacity-50"></i>
+                <span class="text-white font-heading font-black text-3xl md:text-4xl uppercase tracking-widest">Digital
+                    Marketing</span>
+                <i class="fa-solid fa-asterisk text-primary text-xl mx-8 md:mx-16 opacity-50"></i>
+                <span
+                    class="text-white/80 font-heading font-black text-3xl md:text-4xl uppercase tracking-widest text-transparent stroke-text"
+                    style="-webkit-text-stroke: 1px rgba(255,255,255,0.2);">Graphic Design</span>
+                <i class="fa-solid fa-asterisk text-primary text-xl mx-8 md:mx-16 opacity-50"></i>
+            </div>
+            <!-- Duplicate Set for Seamless Loop -->
+            <div class="flex items-center px-4" aria-hidden="true">
+                <span
+                    class="text-white/80 font-heading font-black text-3xl md:text-4xl uppercase tracking-widest text-transparent stroke-text"
+                    style="-webkit-text-stroke: 1px rgba(255,255,255,0.2);">KAZI RAJIT</span>
+                <i class="fa-solid fa-asterisk text-primary text-xl mx-8 md:mx-16 opacity-50"></i>
+                <span class="text-white font-heading font-black text-3xl md:text-4xl uppercase tracking-widest">Web
+                    Development</span>
+                <i class="fa-solid fa-asterisk text-primary text-xl mx-8 md:mx-16 opacity-50"></i>
+                <span
+                    class="text-white/80 font-heading font-black text-3xl md:text-4xl uppercase tracking-widest text-transparent stroke-text"
+                    style="-webkit-text-stroke: 1px rgba(255,255,255,0.2);">Business Strategy</span>
+                <i class="fa-solid fa-asterisk text-primary text-xl mx-8 md:mx-16 opacity-50"></i>
+                <span class="text-white font-heading font-black text-3xl md:text-4xl uppercase tracking-widest">Digital
+                    Marketing</span>
+                <i class="fa-solid fa-asterisk text-primary text-xl mx-8 md:mx-16 opacity-50"></i>
+                <span
+                    class="text-white/80 font-heading font-black text-3xl md:text-4xl uppercase tracking-widest text-transparent stroke-text"
+                    style="-webkit-text-stroke: 1px rgba(255,255,255,0.2);">Graphic Design</span>
+                <i class="fa-solid fa-asterisk text-primary text-xl mx-8 md:mx-16 opacity-50"></i>
+            </div>
+        </div>
+    </div>
+
+    <!-- About Us Section -->
+    <section id="about" class="py-24 relative overflow-hidden" data-aos="fade-up">
+        <!-- Background glows -->
+        <div
+            class="absolute top-1/2 right-0 w-96 h-96 bg-primary/5 rounded-full blur-[100px] -z-10 pointer-events-none">
+        </div>
+        <div
+            class="absolute -left-40 bottom-0 w-80 h-80 bg-green-500/5 rounded-full blur-[120px] -z-10 pointer-events-none">
+        </div>
+
+        <div class="max-w-7xl mx-auto px-6 grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
+
+            <!-- Left Side Image/Graphics -->
+            <div data-aos="fade-right" data-aos-duration="1000"
+                class="relative w-full aspect-square md:aspect-auto md:h-[600px] bg-white/5 backdrop-blur-md rounded-3xl border border-white/10 overflow-hidden group flex items-end justify-center shadow-[0_8px_32px_0_rgba(0,0,0,0.3)] animate-float-delayed">
+                <!-- Inner glow / Glass reflection -->
+                <div class="absolute inset-0 bg-gradient-to-br from-white/10 to-transparent pointer-events-none z-20">
+                </div>
+                <!-- Fade at bottom -->
+                <div class="absolute inset-0 bg-gradient-to-t from-bgDark/90 via-transparent to-transparent z-10">
+                </div>
+
+                <!-- Abstract soundwaves/graphics in background of card -->
+                <div class="absolute -left-16 -bottom-16 opacity-30 sound-wave rotate-45 z-0">
+                    <div class="sound-wave-bar h-12 w-1"></div>
+                    <div class="sound-wave-bar h-20 w-1"></div>
+                    <div class="sound-wave-bar h-32 w-1"></div>
+                    <div class="sound-wave-bar h-16 w-1"></div>
+                    <div class="sound-wave-bar h-24 w-1"></div>
+                    <div class="sound-wave-bar h-36 w-1"></div>
+                    <div class="sound-wave-bar h-10 w-1"></div>
+                    <div class="sound-wave-bar h-28 w-1"></div>
+                    <div class="sound-wave-bar h-14 w-1"></div>
+                    <div class="sound-wave-bar h-32 w-1"></div>
+                    <div class="sound-wave-bar h-8 w-1"></div>
+                    <div class="sound-wave-bar h-20 w-1"></div>
+                </div>
+
+                <!-- Main Image - another confident portrait -->
+                <img id="aboutImageEl" src="assest/about.jpg" alt="About Me Profile"
+                    class="relative z-10 w-full h-full object-cover transform transition-transform duration-700 group-hover:scale-105"
+                    style="filter: contrast(1.1) brightness(0.95);">
+            </div>
+
+            <!-- Right Side Content -->
+            <div class="space-y-8" data-aos="fade-left" data-aos-duration="1000">
+                <div class="space-y-4">
+                    <div class="inline-block bg-white/5 border border-white/10 px-4 py-1.5 rounded-md">
+                        <span class="text-sm font-bold tracking-wider text-textMuted uppercase">ABOUT ME</span>
+                    </div>
+
+                    <h2 class="font-heading font-extrabold text-3xl sm:text-4xl md:text-5xl leading-tight max-w-xl">
+                        <span id="aboutHeadingText">I AM AVAILABLE FOR</span> <span
+                            class="text-transparent bg-clip-text bg-gradient-to-r from-primary to-cyan-400">Web Design,
+                            Development & Creative Projects</span>
+                    </h2>
+
+                    <!-- Circular abstract element floating top right -->
+                    <div class="absolute top-20 right-20 w-24 h-24 opacity-20 pointer-events-none hidden lg:block">
+                        <div
+                            class="w-full h-full border-[12px] border-primary/40 rounded-full border-dashed animate-spin-slow">
+                        </div>
+                        <div class="absolute inset-2 border-2 border-primary/20 rounded-full"></div>
+                    </div>
+                </div>
+
+                <div class="text-textMuted text-base md:text-lg leading-relaxed space-y-4 max-w-xl">
+                    <p id="aboutBioText">
+                        I’m RAJIT, a creative web developer and graphic designer with a passion for building modern
+                        websites and eye-catching designs. With a strong business mindset, I focus on creating digital
+                        solutions that help brands grow and stand out in the online world.
+                    </p>
+                </div>
+
+                <!-- Stats Grid -->
+                <div class="grid grid-cols-3 gap-4 pt-4">
+                    <div
+                        class="bg-bgCard border border-white/5 rounded-xl p-4 md:p-6 text-center hover:border-primary/30 transition-colors group">
+                        <h4
+                            class="font-heading font-bold text-2xl md:text-3xl lg:text-4xl text-white group-hover:text-primary transition-colors">
+                            4<span class="text-primary">+</span></h4>
+                        <p class="text-[10px] md:text-xs text-textMuted mt-1 uppercase tracking-wider font-semibold">
+                            Years Experience</p>
+                    </div>
+                    <div
+                        class="bg-bgCard border border-white/5 rounded-xl p-4 md:p-6 text-center hover:border-primary/30 transition-colors group">
+                        <h4
+                            class="font-heading font-bold text-2xl md:text-3xl lg:text-4xl text-white group-hover:text-primary transition-colors">
+                            60<span class="text-primary">+</span></h4>
+                        <p class="text-[10px] md:text-xs text-textMuted mt-1 uppercase tracking-wider font-semibold">
+                            Projects Completed</p>
+                    </div>
+                    <div
+                        class="bg-bgCard border border-white/5 rounded-xl p-4 md:p-6 text-center hover:border-primary/30 transition-colors group">
+                        <h4
+                            class="font-heading font-bold text-2xl md:text-3xl lg:text-4xl text-white group-hover:text-primary transition-colors">
+                            200<span class="text-primary">+</span></h4>
+                        <p class="text-[10px] md:text-xs text-textMuted mt-1 uppercase tracking-wider font-semibold">
+                            Happy Clients</p>
+                    </div>
+                </div>
+
+                <div class="pt-6">
+                    <a href="#contact"
+                        class="inline-block bg-primary hover:bg-primaryHover text-white px-8 py-3.5 rounded-full font-medium transition-all transform hover:-translate-y-1 hover:scale-105 hover:shadow-[0_10px_25px_-5px_rgba(59,130,246,0.5)] shadow-[0_10px_20px_-10px_rgba(59,130,246,0.3)] group">
+                        GET IN TOUCH <i
+                            class="fa-solid fa-arrow-right text-sm ml-2 transform transition group-hover:translate-x-1"></i>
+                    </a>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- Recent Projects Section -->
+    <section id="projects" class="py-24 bg-bgDarker" data-aos="fade-up">
+        <div class="max-w-7xl mx-auto px-6">
+
+            <!-- Section Header -->
+            <div class="mb-12">
+                <span class="text-xs font-bold tracking-wider text-textMuted uppercase mb-2 block">MY WORK</span>
+                <h2 class="font-heading font-extrabold text-3xl md:text-4xl">RECENT PROJECT</h2>
+            </div>
+
+            <!-- Projects Swiper Container -->
+            <div class="swiper projects-swiper !pb-16" data-aos="fade-up">
+                <div class="swiper-wrapper" id="projectsWrapper">
+
+                    <!-- Project 1 -->
+                    <div class="swiper-slide h-auto">
+                        <div
+                            class="bg-white rounded-3xl overflow-hidden group hover:shadow-[0_20px_40px_-15px_rgba(59,130,246,0.3)] transition-all duration-300 transform hover:-translate-y-2 h-full flex flex-col">
+                            <div class="p-4 bg-gray-100/50">
+                                <img src="https://images.unsplash.com/photo-1498050108023-c5249f4df085?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80"
+                                    alt="Web Developer" class="w-full h-48 object-cover rounded-2xl">
+                            </div>
+                            <div class="p-6 flex justify-between items-center bg-white flex-grow gap-4">
+                                <div>
+                                    <h3 class="font-heading font-bold text-gray-900 text-lg">Web Developer</h3>
+                                    <p class="text-gray-500 text-xs mt-2 leading-relaxed">I’m a web developer who
+                                        builds
+                                        fast, modern, and user-friendly websites.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Project 2 -->
+                    <div class="swiper-slide h-auto">
+                        <div
+                            class="bg-white rounded-3xl overflow-hidden group hover:shadow-[0_20px_40px_-15px_rgba(59,130,246,0.3)] transition-all duration-300 transform hover:-translate-y-2 h-full flex flex-col">
+                            <div class="p-4 bg-gray-100/50">
+                                <img src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80"
+                                    alt="Business" class="w-full h-48 object-cover rounded-2xl">
+                            </div>
+                            <div class="p-6 flex justify-between items-center bg-white flex-grow gap-4">
+                                <div>
+                                    <h3 class="font-heading font-bold text-gray-900 text-lg">Business</h3>
+                                    <p class="text-gray-500 text-xs mt-2 leading-relaxed">I built a $2000+
+                                        subscription
+                                        product business in 6 months.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Project 3 -->
+                    <div class="swiper-slide h-auto">
+                        <div
+                            class="bg-white rounded-3xl overflow-hidden group hover:shadow-[0_20px_40px_-15px_rgba(59,130,246,0.3)] transition-all duration-300 transform hover:-translate-y-2 h-full flex flex-col">
+                            <div class="p-4 bg-gray-100/50">
+                                <img src="https://images.unsplash.com/photo-1626785774573-4b799315345d?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80"
+                                    alt="Graphic Designer" class="w-full h-48 object-cover rounded-2xl">
+                            </div>
+                            <div class="p-6 flex justify-between items-center bg-white flex-grow gap-4">
+                                <div>
+                                    <h3 class="font-heading font-bold text-gray-900 text-lg">Graphic Designer</h3>
+                                    <p class="text-gray-500 text-xs mt-2 leading-relaxed">Turning ideas into
+                                        eye-catching visuals that tell a powerful story.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+
+                <!-- Swiper Pagination -->
+                <div class="swiper-pagination"></div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section id="services" class="py-24 relative" data-aos="fade-up">
+        <div class="max-w-7xl mx-auto px-6">
+
+            <!-- Section Header -->
+            <div class="mb-12">
+                <span class="text-xs font-bold tracking-wider text-textMuted uppercase mb-2 block">SERVICES</span>
+                <h2 class="font-heading font-extrabold text-3xl md:text-4xl"> <span class="text-primary">SERVICES</span>
+                    I AM PROVIDING</h2>
+            </div>
+
+            <!-- Services Grid -->
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                <!-- Service 1 -->
+                <div data-aos="zoom-in-up" data-aos-delay="0"
+                    class="bg-bgCard border border-white/10 rounded-3xl p-6 hover:border-primary/50 transition-colors group cursor-pointer hover:shadow-[0_10px_30px_-10px_rgba(59,130,246,0.2)]">
+                    <div
+                        class="w-14 h-14 rounded-2xl bg-blue-500/10 text-blue-400 flex items-center justify-center text-2xl mb-6 group-hover:scale-110 transition-transform">
+                        <i class="fa-solid fa-code"></i>
+                    </div>
+                    <h3 class="font-heading font-bold text-xl mb-3 group-hover:text-primary transition-colors">Web
+                        Development</h3>
+                    <p class="text-textMuted text-sm leading-relaxed">Building responsive, lightning-fast web
+                        applications using modern technologies and best practices.</p>
+                </div>
+
+                <!-- Service 2 -->
+                <div data-aos="zoom-in-up" data-aos-delay="100"
+                    class="bg-bgCard border border-white/10 rounded-3xl p-6 hover:border-primary/50 transition-colors group cursor-pointer hover:shadow-[0_10px_30px_-10px_rgba(59,130,246,0.2)]">
+                    <div
+                        class="w-14 h-14 rounded-2xl bg-green-500/10 text-green-400 flex items-center justify-center text-2xl mb-6 group-hover:scale-110 transition-transform">
+                        <i class="fa-solid fa-chart-line"></i>
+                    </div>
+                    <h3 class="font-heading font-bold text-xl mb-3 group-hover:text-primary transition-colors">
+                        Business
+                        Strategy</h3>
+                    <p class="text-textMuted text-sm leading-relaxed">Developing comprehensive digital strategies
+                        that
+                        align with your business goals and drive sustainable growth.</p>
+                </div>
+
+                <!-- Service 3 -->
+                <div data-aos="zoom-in-up" data-aos-delay="200"
+                    class="bg-bgCard border border-white/10 rounded-3xl p-6 hover:border-primary/50 transition-colors group cursor-pointer hover:shadow-[0_10px_30px_-10px_rgba(59,130,246,0.2)]">
+                    <div
+                        class="w-14 h-14 rounded-2xl bg-purple-500/10 text-purple-400 flex items-center justify-center text-2xl mb-6 group-hover:scale-110 transition-transform">
+                        <i class="fa-solid fa-bullhorn"></i>
+                    </div>
+                    <h3 class="font-heading font-bold text-xl mb-3 group-hover:text-primary transition-colors">
+                        Digital
+                        Marketing</h3>
+                    <p class="text-textMuted text-sm leading-relaxed">Boosting your online presence and reaching the
+                        right audience with engaging marketing efforts.</p>
+                </div>
+
+                <!-- Service 4 -->
+                <div data-aos="zoom-in-up" data-aos-delay="300"
+                    class="bg-bgCard border border-white/10 rounded-3xl p-6 hover:border-primary/50 transition-colors group cursor-pointer hover:shadow-[0_10px_30px_-10px_rgba(59,130,246,0.2)]">
+                    <div
+                        class="w-14 h-14 rounded-2xl bg-orange-500/10 text-orange-400 flex items-center justify-center text-2xl mb-6 group-hover:scale-110 transition-transform">
+                        <i class="fa-solid fa-pen-nib"></i>
+                    </div>
+                    <h3 class="font-heading font-bold text-xl mb-3 group-hover:text-primary transition-colors">
+                        Graphic
+                        Design</h3>
+                    <p class="text-textMuted text-sm leading-relaxed">Creating compelling visuals, branding
+                        materials,
+                        and illustrations that tell your brand's story effectively.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="py-24 relative" data-aos="fade-up">
+        <!-- Glows -->
+        <div
+            class="absolute bottom-0 left-1/2 -translate-x-1/2 w-full max-w-2xl h-40 bg-[#A855F7]/10 blur-[100px] pointer-events-none">
+        </div>
+
+        <div class="max-w-6xl mx-auto px-6 relative z-10">
+            <div
+                class="bg-[#111] rounded-[2.5rem] border border-white/5 overflow-hidden flex flex-col md:flex-row shadow-[0_20px_40px_-15px_rgba(0,0,0,0.5)]">
+
+                <!-- Left: Form -->
+                <div class="w-full md:w-3/5 p-8 md:p-14 space-y-8">
+                    <div>
+                        <h2 class="font-heading font-bold text-4xl md:text-5xl text-white mb-4">Let's <span
+                                class="text-[#A855F7]">talk</span></h2>
+                        <p class="text-textMuted text-sm md:text-base leading-relaxed max-w-md">To request a quote
+                            or
+                            want to meet up for coffee, contact us directly or fill out the form and we will get
+                            back to
+                            you promptly.</p>
+                    </div>
+
+                    <form id="contactForm" class="space-y-6">
+                        <div>
+                            <label class="block text-sm font-semibold text-white mb-2">Your Name</label>
+                            <input type="text" id="contactName" required
+                                class="w-full bg-[#1A1A1A] border border-white/10 rounded-xl px-5 py-3.5 text-white placeholder-gray-500 focus:outline-none focus:border-[#A855F7] focus:ring-1 focus:ring-[#A855F7] transition-all text-sm group-hover:border-white/20 hover:border-white/20"
+                                placeholder="Enter your name">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-semibold text-white mb-2">Your Email</label>
+                            <input type="email" id="contactEmail" required
+                                class="w-full bg-[#1A1A1A] border border-white/10 rounded-xl px-5 py-3.5 text-white placeholder-gray-500 focus:outline-none focus:border-[#A855F7] focus:ring-1 focus:ring-[#A855F7] transition-all text-sm hover:border-white/20"
+                                placeholder="Enter your email">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-semibold text-white mb-2">Your Message</label>
+                            <textarea id="contactMessage" rows="5" required
+                                class="w-full bg-[#1A1A1A] border border-white/10 rounded-xl px-5 py-3.5 text-white placeholder-gray-500 focus:outline-none focus:border-[#A855F7] focus:ring-1 focus:ring-[#A855F7] transition-all text-sm resize-none hover:border-white/20"
+                                placeholder="Type something if you want..."></textarea>
+                        </div>
+
+                        <button type="submit" id="contactSubmitBtn"
+                            class="bg-[#A855F7] hover:bg-[#9333EA] text-white px-8 py-3.5 rounded-xl font-bold transition-all transform hover:-translate-y-1 hover:shadow-[0_10px_20px_-5px_rgba(168,85,247,0.4)] flex items-center justify-center gap-2 group w-full sm:w-auto mt-2">
+                            <span id="contactSubmitText">Send Message</span>
+                            <i
+                                class="fa-solid fa-paper-plane text-sm transform transition-transform group-hover:translate-x-1 group-hover:-translate-y-1"></i>
+                        </button>
+                    </form>
+                </div>
+
+                <!-- Right: Contact Info -->
+                <div
+                    class="w-full md:w-2/5 bg-[#171717]/80 p-8 md:p-14 flex flex-col justify-between border-t md:border-t-0 md:border-l border-white/5 relative">
+                    <div class="space-y-10 relative z-10">
+                        <!-- Location -->
+                        <div class="flex items-start gap-5 group cursor-pointer" data-aos="fade-left"
+                            data-aos-delay="100">
+                            <div
+                                class="w-12 h-12 rounded-xl bg-[#A855F7]/10 text-[#A855F7] flex items-center justify-center text-xl shrink-0 group-hover:scale-110 group-hover:bg-[#A855F7]/20 transition-all">
+                                <i class="fa-solid fa-location-dot"></i>
+                            </div>
+                            <div>
+                                <h4
+                                    class="text-white font-semibold text-base mb-1 group-hover:text-[#A855F7] transition-colors">
+                                    RANGPUR , BANGLADESH</h4>
+                                <p class="text-gray-500 text-sm">Bangladesh</p>
+                            </div>
+                        </div>
+
+                        <!-- Phone -->
+                        <div class="flex items-start gap-5 group cursor-pointer" data-aos="fade-left"
+                            data-aos-delay="200">
+                            <div
+                                class="w-12 h-12 rounded-xl bg-[#A855F7]/10 text-[#A855F7] flex items-center justify-center text-xl shrink-0 group-hover:scale-110 group-hover:bg-[#A855F7]/20 transition-all">
+                                <i class="fa-solid fa-phone"></i>
+                            </div>
+                            <div class="flex items-center h-12">
+                                <h4
+                                    class="text-white font-semibold text-base group-hover:text-[#A855F7] transition-colors">
+                                    +8801969441131</h4>
+                            </div>
+                        </div>
+
+                        <!-- Email -->
+                        <div class="flex items-start gap-5 group cursor-pointer" data-aos="fade-left"
+                            data-aos-delay="300">
+                            <div
+                                class="w-12 h-12 rounded-xl bg-[#A855F7]/10 text-[#A855F7] flex items-center justify-center text-xl shrink-0 group-hover:scale-110 group-hover:bg-[#A855F7]/20 transition-all">
+                                <i class="fa-solid fa-envelope"></i>
+                            </div>
+                            <div class="flex items-center h-12">
+                                <h4
+                                    class="text-white font-semibold text-base group-hover:text-[#A855F7] transition-colors">
+                                    kazirajit9@gmail.com</h4>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Socials -->
+                    <div class="flex items-center gap-4 mt-16 md:mt-0 relative z-10" data-aos="fade-up"
+                        data-aos-delay="400">
+                        <a href="https://www.facebook.com/share/16wjWi17MR/" target="_blank" rel="noopener noreferrer"
+                            class="w-10 h-10 rounded-full bg-white/5 border border-white/10 text-gray-400 flex items-center justify-center hover:bg-[#A855F7] hover:text-white hover:border-[#A855F7] transition-all transform hover:-translate-y-1 hover:shadow-[0_5px_15px_rgba(168,85,247,0.4)]">
+                            <i class="fa-brands fa-facebook-f text-sm"></i>
+                        </a>
+                        <a href="https://t.me/kazirajit" target="_blank" rel="noopener noreferrer"
+                            class="w-10 h-10 rounded-full bg-white/5 border border-white/10 text-gray-400 flex items-center justify-center hover:bg-[#A855F7] hover:text-white hover:border-[#A855F7] transition-all transform hover:-translate-y-1 hover:shadow-[0_5px_15px_rgba(168,85,247,0.4)]">
+                            <i class="fa-brands fa-telegram text-sm"></i>
+                        </a>
+                        <a href="https://www.instagram.com/kazirajit01?igsh=ZXdkc2w1ajN5NTFt" target="_blank"
+                            rel="noopener noreferrer"
+                            class="w-10 h-10 rounded-full bg-white/5 border border-white/10 text-gray-400 flex items-center justify-center hover:bg-[#A855F7] hover:text-white hover:border-[#A855F7] transition-all transform hover:-translate-y-1 hover:shadow-[0_5px_15px_rgba(168,85,247,0.4)]">
+                            <i class="fa-brands fa-instagram text-sm"></i>
+                        </a>
+                        <a href="https://wa.me/8801969441131" target="_blank" rel="noopener noreferrer"
+                            class="w-10 h-10 rounded-full bg-white/5 border border-white/10 text-gray-400 flex items-center justify-center hover:bg-[#A855F7] hover:text-white hover:border-[#A855F7] transition-all transform hover:-translate-y-1 hover:shadow-[0_5px_15px_rgba(168,85,247,0.4)]">
+                            <i class="fa-brands fa-whatsapp text-sm"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Simple Footer text below -->
+            <div
+                class="mt-16 border-t border-white/5 pt-8 flex flex-col md:flex-row justify-between items-center gap-4 text-sm text-textMuted">
+                <p>&copy; 2026 RAJIT. All rights reserved.</p>
+                <div class="flex gap-6 font-medium">
+                    <a href="#" class="hover:text-white transition">Privacy Policy</a>
+                    <a href="#" class="hover:text-white transition">Terms of Service</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Typed.js for Typewriter effect -->
+    <script src="https://cdn.jsdelivr.net/npm/typed.js@2.0.12"></script>
+    <script src="script.js"></script>
+
+    <!-- Swiper JS -->
+    <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+
+    <!-- AOS Animation Script -->
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script>
+        AOS.init({
+            duration: 800,
+            once: true,
+            offset: 100,
+        });
+    </script>
+</body>
+
+</html>
